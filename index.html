@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soula — Women's Mental Health Platform</title>
+<meta name="description" content="Soula combines a trusted AI companion, expert-backed coaching, and an education academy — helping companies reduce attrition, boost performance, and support women holistically.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FBF7F2;
+    --cream-dark: #F3EDE2;
+    --rose: #C4736A;
+    --rose-light: #E8ADA6;
+    --rose-dark: #8C3F37;
+    --sage: #7A9A7E;
+    --sage-light: #C5D9C7;
+    --sage-dark: #3D5940;
+    --bark: #4A3728;
+    --bark-mid: #7A5C48;
+    --bark-light: #B89882;
+    --sand: #D6C4B0;
+    --white: #FFFFFF;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); background: var(--cream); color: var(--bark); line-height: 1.6; overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(251,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(196,115,106,0.12);
+  }
+  .nav-logo { font-family: var(--font-display); font-size: 1.9rem; font-weight: 500; color: var(--rose-dark); letter-spacing: 0.02em; text-decoration: none; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; font-size: 0.85rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; }
+  .nav-links a { color: var(--bark-mid); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--rose); }
+  .nav-cta { background: var(--rose); color: var(--white); border: none; padding: 0.65rem 1.6rem; border-radius: 2rem; font-family: var(--font-body); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; cursor: pointer; transition: background 0.2s, transform 0.15s; }
+  .nav-cta:hover { background: var(--rose-dark); transform: translateY(-1px); }
+
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 8rem 4rem 4rem; gap: 4rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -10%; right: -5%; width: 55%; height: 80%; background: radial-gradient(ellipse at 60% 40%, rgba(196,115,106,0.15) 0%, rgba(122,154,126,0.1) 50%, transparent 80%); border-radius: 50%; pointer-events: none; }
+
+  .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(196,115,106,0.1); border: 1px solid rgba(196,115,106,0.25); color: var(--rose-dark); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 2rem; margin-bottom: 1.5rem; font-weight: 500; }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--rose); display: inline-block; }
+
+  .hero h1 { font-family: var(--font-display); font-size: clamp(3rem, 5.5vw, 5.2rem); font-weight: 300; line-height: 1.1; color: var(--bark); margin-bottom: 1.5rem; letter-spacing: -0.01em; }
+  .hero h1 em { font-style: italic; color: var(--rose); }
+  .hero p { font-size: 1.05rem; color: var(--bark-mid); line-height: 1.75; max-width: 48ch; margin-bottom: 2.5rem; font-weight: 300; }
+
+  .hero-actions { display: flex; align-items: center; gap: 1.5rem; }
+  .btn-primary { background: var(--rose); color: var(--white); border: none; padding: 0.85rem 2rem; border-radius: 2rem; font-family: var(--font-body); font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-block; }
+  .btn-primary:hover { background: var(--rose-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(140,63,55,0.25); }
+  .btn-ghost { color: var(--bark-mid); font-size: 0.85rem; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; font-weight: 400; transition: color 0.2s; }
+  .btn-ghost:hover { color: var(--rose); }
+
+  .hero-trust { display: flex; gap: 2rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(74,55,40,0.1); }
+  .trust-item { font-size: 0.75rem; color: var(--bark-mid); line-height: 1.4; }
+  .trust-item strong { display: block; font-weight: 500; color: var(--bark); font-family: var(--font-display); font-size: 1.1rem; }
+
+  .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; }
+  .chat-mockup { background: var(--white); border-radius: 24px; padding: 2rem; width: 100%; max-width: 380px; box-shadow: 0 24px 64px rgba(74,55,40,0.12); border: 1px solid rgba(196,115,106,0.15); position: relative; }
+  .chat-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(74,55,40,0.08); }
+  .chat-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--rose-light), var(--sage-light)); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1rem; font-weight: 500; color: var(--rose-dark); }
+  .chat-name { font-size: 0.85rem; font-weight: 500; color: var(--bark); }
+  .chat-status { font-size: 0.7rem; color: var(--sage); }
+  .chat-bubble { padding: 0.75rem 1rem; border-radius: 16px; font-size: 0.85rem; line-height: 1.5; margin-bottom: 0.75rem; max-width: 85%; }
+  .bubble-user { background: var(--cream-dark); color: var(--bark); border-radius: 16px 16px 4px 16px; margin-left: auto; }
+  .bubble-soula { background: linear-gradient(135deg, rgba(196,115,106,0.1), rgba(122,154,126,0.1)); border: 1px solid rgba(196,115,106,0.15); color: var(--bark); border-radius: 4px 16px 16px 16px; }
+  .typing { display: flex; gap: 4px; align-items: center; padding: 0.75rem 1rem; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--bark-light); animation: pulse 1.4s ease-in-out infinite; }
+  .dot:nth-child(2) { animation-delay: 0.2s; }
+  .dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes pulse { 0%, 80%, 100% { opacity: 0.3; transform: scale(0.85); } 40% { opacity: 1; transform: scale(1); } }
+
+  .stat-float { position: absolute; background: var(--white); border-radius: 16px; padding: 0.9rem 1.25rem; box-shadow: 0 8px 32px rgba(74,55,40,0.12); border: 1px solid rgba(196,115,106,0.12); font-size: 0.8rem; color: var(--bark-mid); }
+  .stat-float strong { display: block; font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; color: var(--rose); line-height: 1; margin-bottom: 0.2rem; }
+  .stat-float-1 { top: -2rem; right: -2rem; }
+  .stat-float-2 { bottom: 0; left: -2.5rem; }
+
+  .logos-section { padding: 3rem 4rem; text-align: center; border-top: 1px solid rgba(74,55,40,0.08); border-bottom: 1px solid rgba(74,55,40,0.08); }
+  .logos-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--bark-light); margin-bottom: 1.5rem; font-weight: 500; }
+  .logos-row { display: flex; align-items: center; justify-content: center; gap: 3.5rem; flex-wrap: wrap; }
+  .logo-pill { font-family: var(--font-display); font-size: 1.1rem; font-weight: 500; color: var(--sand); letter-spacing: 0.05em; transition: color 0.2s; cursor: default; }
+  .logo-pill:hover { color: var(--bark-light); }
+
+  .section { padding: 6rem 4rem; }
+  .section-alt { background: var(--bark); }
+  .section-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; margin-bottom: 1rem; }
+  .section-title { font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 300; line-height: 1.15; letter-spacing: -0.01em; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: rgba(196,115,106,0.2); border: 1px solid rgba(196,115,106,0.2); border-radius: 20px; overflow: hidden; margin-top: 4rem; }
+  .stat-card { background: rgba(74,55,40,0.85); padding: 2.5rem 2rem; transition: background 0.2s; }
+  .stat-card:hover { background: rgba(74,55,40,0.95); }
+  .stat-number { font-family: var(--font-display); font-size: 3.5rem; font-weight: 300; color: var(--rose-light); line-height: 1; margin-bottom: 0.75rem; }
+  .stat-desc { font-size: 0.85rem; color: rgba(251,247,242,0.65); line-height: 1.5; font-weight: 300; }
+  .stat-source { font-size: 0.65rem; color: rgba(251,247,242,0.3); margin-top: 0.75rem; letter-spacing: 0.05em; }
+
+  .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 4rem; }
+  .feature-card { background: var(--white); border-radius: 20px; padding: 2.5rem; border: 1px solid rgba(74,55,40,0.08); transition: transform 0.2s, box-shadow 0.2s; position: relative; overflow: hidden; }
+  .feature-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .feature-card.rose::before { background: var(--rose); }
+  .feature-card.sage::before { background: var(--sage); }
+  .feature-card.bark::before { background: var(--bark-mid); }
+  .feature-card.sand::before { background: var(--sand); }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(74,55,40,0.1); }
+  .feature-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; font-size: 1.25rem; }
+  .icon-rose { background: rgba(196,115,106,0.12); }
+  .icon-sage { background: rgba(122,154,126,0.12); }
+  .icon-bark { background: rgba(74,55,40,0.08); }
+  .icon-sand { background: rgba(214,196,176,0.3); }
+  .feature-tag { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: var(--bark-light); margin-bottom: 0.6rem; }
+  .feature-card h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; color: var(--bark); margin-bottom: 0.75rem; line-height: 1.2; }
+  .feature-card p { font-size: 0.88rem; color: var(--bark-mid); line-height: 1.65; font-weight: 300; }
+
+  .steps-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 4rem; position: relative; }
+  .steps-row::before { content: ''; position: absolute; top: 2rem; left: 12%; right: 12%; height: 1px; background: rgba(196,115,106,0.25); }
+  .step { text-align: center; padding: 0 1.5rem; }
+  .step-num { width: 4rem; height: 4rem; border-radius: 50%; border: 1.5px solid rgba(196,115,106,0.35); background: var(--white); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1.3rem; font-weight: 400; color: var(--rose); margin: 0 auto 1.5rem; position: relative; z-index: 1; }
+  .step h4 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 400; color: var(--bark); margin-bottom: 0.5rem; }
+  .step p { font-size: 0.82rem; color: var(--bark-mid); line-height: 1.6; font-weight: 300; }
+
+  .testimonial-section { background: var(--cream-dark); padding: 6rem 4rem; }
+  .testimonial-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+  .testimonial-quote { font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.5rem); font-weight: 300; font-style: italic; color: var(--bark); line-height: 1.45; margin-bottom: 2.5rem; }
+  .testimonial-meta { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+  .meta-name { font-size: 0.85rem; font-weight: 500; color: var(--bark); }
+  .meta-role { font-size: 0.8rem; color: var(--bark-mid); font-weight: 300; }
+  .meta-sep { color: var(--bark-light); }
+  .metrics-row { display: flex; justify-content: center; gap: 4rem; margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(74,55,40,0.1); }
+  .metric { text-align: center; }
+  .metric-val { font-family: var(--font-display); font-size: 2.8rem; font-weight: 300; color: var(--rose); display: block; line-height: 1; margin-bottom: 0.25rem; }
+  .metric-label { font-size: 0.78rem; color: var(--bark-mid); font-weight: 300; line-height: 1.4; }
+
+  .safety-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 4rem; }
+  .safety-card { border: 1px solid rgba(74,55,40,0.1); border-radius: 16px; padding: 2rem; display: flex; gap: 1.25rem; transition: border-color 0.2s; }
+  .safety-card:hover { border-color: rgba(196,115,106,0.3); }
+  .safety-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .safety-card h4 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 400; color: var(--bark); margin-bottom: 0.4rem; }
+  .safety-card p { font-size: 0.83rem; color: var(--bark-mid); line-height: 1.6; font-weight: 300; }
+  .compliance-pills { display: flex; gap: 0.5rem; margin-top: 0.6rem; flex-wrap: wrap; }
+  .pill { font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; padding: 0.25rem 0.65rem; border-radius: 1rem; border: 1px solid rgba(122,154,126,0.4); color: var(--sage-dark); background: rgba(122,154,126,0.08); }
+
+  .cta-section { background: var(--bark); padding: 7rem 4rem; text-align: center; position: relative; overflow: hidden; }
+  .cta-section::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 70%; height: 70%; background: radial-gradient(ellipse, rgba(196,115,106,0.12) 0%, transparent 70%); pointer-events: none; }
+  .cta-section .section-label { color: var(--bark-light); }
+  .cta-section .section-title { color: var(--cream); max-width: 700px; margin: 0 auto 1.5rem; }
+  .cta-section > p { color: rgba(251,247,242,0.6); font-size: 1rem; font-weight: 300; max-width: 50ch; margin: 0 auto 3rem; position: relative; }
+  .email-form { display: flex; gap: 0.75rem; max-width: 420px; margin: 0 auto 1.25rem; position: relative; }
+  .email-form input { flex: 1; padding: 0.85rem 1.25rem; border-radius: 2rem; border: 1px solid rgba(251,247,242,0.2); background: rgba(251,247,242,0.08); color: var(--cream); font-family: var(--font-body); font-size: 0.88rem; outline: none; transition: border-color 0.2s; }
+  .email-form input::placeholder { color: rgba(251,247,242,0.35); }
+  .email-form input:focus { border-color: rgba(196,115,106,0.5); }
+  .cta-note { font-size: 0.75rem; color: rgba(251,247,242,0.35); letter-spacing: 0.03em; position: relative; }
+
+  footer { background: rgba(40,28,20,1); padding: 2.5rem 4rem; display: flex; align-items: center; justify-content: space-between; }
+  .footer-logo { font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; color: rgba(251,247,242,0.6); }
+  .footer-links { display: flex; gap: 2rem; list-style: none; }
+  .footer-links a { font-size: 0.8rem; color: rgba(251,247,242,0.35); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: rgba(251,247,242,0.65); }
+  .footer-copy { font-size: 0.75rem; color: rgba(251,247,242,0.25); }
+
+  .text-rose { color: var(--rose); }
+  .text-sage { color: var(--sage); }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .revealed { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; text-align: center; }
+    .hero::before { display: none; }
+    .hero p { margin-left: auto; margin-right: auto; }
+    .hero-actions { justify-content: center; }
+    .hero-trust { justify-content: center; flex-wrap: wrap; }
+    .hero-visual { margin-top: 2rem; }
+    .stat-float-1, .stat-float-2 { display: none; }
+    .logos-section { padding: 2rem 1.5rem; }
+    .logos-row { gap: 1.5rem; }
+    .section { padding: 4rem 1.5rem; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .steps-row { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .steps-row::before { display: none; }
+    .testimonial-section { padding: 4rem 1.5rem; }
+    .metrics-row { gap: 2rem; flex-wrap: wrap; }
+    .safety-grid { grid-template-columns: 1fr; }
+    .cta-section { padding: 5rem 1.5rem; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2rem 1.5rem; }
+  }
+
+  @media (max-width: 540px) {
+    .stats-grid { grid-template-columns: 1fr; }
+    .steps-row { grid-template-columns: 1fr; }
+    .email-form { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">soula</a>
+  <ul class="nav-links">
+    <li><a href="#why">Why Soula</a></li>
+    <li><a href="#features">What we do</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#impact">Impact</a></li>
+  </ul>
+  <button class="nav-cta">Book a demo</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Neuroscience-backed · Female-first
+    </div>
+    <h1>Turn women's stress into your company's <em>edge</em></h1>
+    <p>Soula combines a trusted AI companion, expert-backed coaching, and an education academy — helping companies reduce attrition, boost performance, and support women holistically.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">Book a demo →</a>
+      <a href="#features" class="btn-ghost">See how it works <span>↓</span></a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><strong>81%</strong>improved mental health in 4 weeks</div>
+      <div class="trust-item"><strong>3.5×</strong>ROI on investment</div>
+      <div class="trust-item"><strong>GDPR</strong>& SOC 2 compliant</div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="chat-mockup">
+      <div class="chat-header">
+        <div class="chat-avatar">S</div>
+        <div>
+          <div class="chat-name">Soula</div>
+          <div class="chat-status">● Always available</div>
+        </div>
+      </div>
+      <div class="chat-bubble bubble-user">Stressed about my review today, I can't focus at all…</div>
+      <div class="chat-bubble bubble-soula">I hear you — that anticipatory tension before a review is really real. Let's take a breath together first. What's the one thing worrying you most?</div>
+      <div class="chat-bubble bubble-soula" style="display:flex;align-items:center;gap:0.5rem;width:fit-content;">
+        <div class="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+      </div>
+    </div>
+    <div class="stat-float stat-float-1 reveal">
+      <strong>–34%</strong>sick days in 8 weeks
+    </div>
+    <div class="stat-float stat-float-2 reveal">
+      <strong>4.8 ★</strong>employee satisfaction
+    </div>
+  </div>
+</section>
+
+<div class="logos-section">
+  <p class="logos-label">Trusted by forward-thinking companies</p>
+  <div class="logos-row">
+    <span class="logo-pill">HealthFirst</span>
+    <span class="logo-pill">NovaCorp</span>
+    <span class="logo-pill">Meridian HR</span>
+    <span class="logo-pill">Bloom Insurance</span>
+    <span class="logo-pill">Crescere Group</span>
+  </div>
+</div>
+
+<section class="section section-alt" id="why">
+  <div style="max-width:560px;margin-bottom:1rem;">
+    <p class="section-label" style="color:var(--rose-light);">The cost of doing nothing</p>
+    <h2 class="section-title" style="color:var(--cream);">Women carry the hidden weight of workplace pressure</h2>
+  </div>
+  <p style="color:rgba(251,247,242,0.55);font-size:1rem;font-weight:300;max-width:55ch;">When women don't get the right support, the losses show up everywhere — in retention, output, and healthcare spend.</p>
+
+  <div class="stats-grid reveal">
+    <div class="stat-card">
+      <div class="stat-number">77%</div>
+      <div class="stat-desc">of women feel overwhelmed by combined professional and domestic responsibilities</div>
+      <div class="stat-source">McKinsey Women in the Workplace, 2024</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">$8,200</div>
+      <div class="stat-desc">annual cost per employee from stress-related turnover and absenteeism</div>
+      <div class="stat-source">Gallup Global Workplace Report</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">82%</div>
+      <div class="stat-desc">of women navigate emotional crises without any targeted workplace support</div>
+      <div class="stat-source">APA Work & Wellbeing Survey</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">2×</div>
+      <div class="stat-desc">Women are twice as likely to experience depression compared to men in workplace settings</div>
+      <div class="stat-source">WHO Global Report</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">$200</div>
+      <div class="stat-desc">average per-session therapy cost — out of reach for most women who need consistent support</div>
+      <div class="stat-source">NAMI, 2024</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">1 in 2</div>
+      <div class="stat-desc">women drop out of mental health programs due to inconsistency, cost, or scheduling</div>
+      <div class="stat-source">JAMA Psychiatry, 2023</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <p class="section-label text-rose">What Soula delivers</p>
+  <h2 class="section-title">Built for the female neurosystem.<br>Designed for real life.</h2>
+  <p style="color:var(--bark-mid);font-size:1rem;font-weight:300;max-width:55ch;margin-top:1rem;">Four integrated pillars that work together — not standalone modules — to create lasting change across your workforce.</p>
+
+  <div class="features-grid reveal">
+    <div class="feature-card rose">
+      <div class="feature-icon icon-rose">💬</div>
+      <p class="feature-tag">Always on · Anonymous</p>
+      <h3>Empathetic AI conversations</h3>
+      <p>An AI companion trained by therapists and psychologists to offer caring, human-like guidance 24/7. From pre-meeting anxiety to hormonal mood shifts — always available, always private.</p>
+    </div>
+    <div class="feature-card sage">
+      <div class="feature-icon icon-sage">🧠</div>
+      <p class="feature-tag">Neuroscience-backed</p>
+      <h3>NeuroIntegration Sprints</h3>
+      <p>Science-backed micro-practices that rewire the stress response — breathwork, emotional regulation, and cycle-aware daily programs. Bite-sized enough to fit any workday.</p>
+    </div>
+    <div class="feature-card sand">
+      <div class="feature-icon icon-sand">📊</div>
+      <p class="feature-tag">Privacy-first · GDPR</p>
+      <h3>Workforce clarity for HR</h3>
+      <p>Anonymised team trend data, risk signals, and engagement patterns — giving HR the intelligence they need without compromising a single employee's privacy.</p>
+    </div>
+    <div class="feature-card bark">
+      <div class="feature-icon icon-bark">🌿</div>
+      <p class="feature-tag">Female-first design</p>
+      <h3>Cycle & energy intelligence</h3>
+      <p>The only enterprise platform that accounts for hormonal cycles, postpartum stages, and life transitions — adapting support to where each woman actually is.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--cream-dark);" id="how">
+  <p class="section-label text-rose">How it works</p>
+  <h2 class="section-title">Live in under a week</h2>
+  <p style="color:var(--bark-mid);font-size:1rem;font-weight:300;max-width:60ch;margin-top:1rem;">No lengthy implementation. No IT dependencies. Soula integrates seamlessly into your benefits stack and delivers value from day one.</p>
+
+  <div class="steps-row reveal">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4>Discovery call</h4>
+      <p>We scope your workforce size, goals, and key risk areas in 30 minutes</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4>Custom setup</h4>
+      <p>Soula is white-labelled and configured to your company's culture and existing benefits</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>Employee launch</h4>
+      <p>One-click onboarding via SSO or email — no app store required</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h4>Insights & growth</h4>
+      <p>Monthly reports and quarterly impact reviews with your HR team</p>
+    </div>
+  </div>
+</section>
+
+<div class="testimonial-section" id="impact">
+  <div class="testimonial-inner reveal">
+    <p class="testimonial-quote">"Within 8 weeks we saw a measurable drop in stress-related sick days. Our female employees finally felt seen by a benefit that was actually designed for them."</p>
+    <div class="testimonial-meta">
+      <span class="meta-name">Laura M.</span>
+      <span class="meta-sep">·</span>
+      <span class="meta-role">Chief People Officer, FinTech · 600 employees · EU</span>
+    </div>
+    <div class="metrics-row">
+      <div class="metric"><span class="metric-val">–34%</span><span class="metric-label">sick days in 8 weeks</span></div>
+      <div class="metric"><span class="metric-val">91%</span><span class="metric-label">weekly engagement after month 1</span></div>
+      <div class="metric"><span class="metric-val">4.8★</span><span class="metric-label">employee satisfaction score</span></div>
+      <div class="metric"><span class="metric-val">3.5×</span><span class="metric-label">ROI on investment</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="section">
+  <p class="section-label text-sage">Safety & governance</p>
+  <h2 class="section-title">AI you can trust with your most sensitive data</h2>
+  <p style="color:var(--bark-mid);font-size:1rem;font-weight:300;max-width:55ch;margin-top:1rem;">Every conversation is private, protected, and governed by a clinical safety framework developed with licensed psychologists and therapists.</p>
+
+  <div class="safety-grid reveal">
+    <div class="safety-card">
+      <span class="safety-icon">🔒</span>
+      <div>
+        <h4>End-to-end anonymity</h4>
+        <p>Employers never see individual data. All workforce insights are aggregated before delivery — Soula cannot be used as a surveillance tool.</p>
+        <div class="compliance-pills"><span class="pill">GDPR</span><span class="pill">SOC 2 Type II</span></div>
+      </div>
+    </div>
+    <div class="safety-card">
+      <span class="safety-icon">🚨</span>
+      <div>
+        <h4>Crisis detection & escalation</h4>
+        <p>Soula's AI detects expressions of distress in real time and routes users to crisis resources — without delay, without hesitation.</p>
+        <div class="compliance-pills"><span class="pill">988 Lifeline</span><span class="pill">Real-time</span></div>
+      </div>
+    </div>
+    <div class="safety-card">
+      <span class="safety-icon">🏥</span>
+      <div>
+        <h4>Clinician-reviewed content</h4>
+        <p>All AI responses and programs are co-designed with licensed therapists and reviewed by a clinical advisory board before deployment.</p>
+        <div class="compliance-pills"><span class="pill">Licensed Therapists</span></div>
+      </div>
+    </div>
+    <div class="safety-card">
+      <span class="safety-icon">📋</span>
+      <div>
+        <h4>Regulatory compliance</h4>
+        <p>GDPR-compliant, SOC 2 Type II certified, and built in alignment with the EU AI Act's requirements for high-risk AI in sensitive domains.</p>
+        <div class="compliance-pills"><span class="pill">EU AI Act</span><span class="pill">0 breaches</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <p class="section-label">Ready?</p>
+  <h2 class="section-title">Make women's health your competitive advantage</h2>
+  <p>Join companies that have stopped treating female stress as inevitable — and started treating it as solvable.</p>
+  <div class="email-form">
+    <input type="email" placeholder="Work email address" />
+    <button class="btn-primary" style="white-space:nowrap;">Book demo →</button>
+  </div>
+  <p class="cta-note">No commitment · 30-minute discovery call · Results within 4 weeks</p>
+</section>
+
+<footer>
+  <span class="footer-logo">soula</span>
+  <ul class="footer-links">
+    <li><a href="#">Privacy</a></li>
+    <li><a href="#">Terms</a></li>
+    <li><a href="#">Security</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <span class="footer-copy">© 2025 MAMATECH LTD</span>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('revealed'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  setTimeout(() => {
+    document.querySelectorAll('.hero-visual .reveal').forEach(el => el.classList.add('revealed'));
+  }, 400);
+</script>
+</body>
+</html>
